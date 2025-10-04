@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechVerse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo"><a href="#">TechVerse</a></div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#features">Features</a>
+      <a href="#stats">Stats</a>
+      <a href="#services">Services</a>
+      <a href="#cta">Join Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <h1>Smart Computer Applications</h1>
+    <p>Innovative, practical, and industry-ready digital solutions.</p>
+    <a href="#features" class="btn">Discover More</a>
+  </section>
+
+  <!-- Features -->
+  <section class="container features" id="features">
+    <div class="feature-box"><span>💻</span><h3>Web Development</h3><p>Build responsive and modern applications.</p></div>
+    <div class="feature-box"><span>⚙️</span><h3>Software Solutions</h3><p>Tailored software for academic & business needs.</p></div>
+    <div class="feature-box"><span>📊</span><h3>Database Systems</h3><p>Efficient management & analysis of data.</p></div>
+    <div class="feature-box"><span>☁️</span><h3>Cloud Integration</h3><p>Deploy scalable apps on secure cloud platforms.</p></div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" id="stats">
+    <div><h2 data-count="500">0</h2><p>Students Trained</p></div>
+    <div><h2 data-count="50">0</h2><p>Projects Completed</p></div>
+    <div><h2 data-count="20">0</h2><p>Industry Partners</p></div>
+    <div><h2 data-count="5">0</h2><p>Years of Experience</p></div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2>Our Services</h2>
+      <div class="services-grid">
+        <div class="service-box"><h3>Training Programs</h3><p>Practical workshops & projects for MCA students.</p></div>
+        <div class="service-box"><h3>Industry Projects</h3><p>Real-world collaboration with companies.</p></div>
+        <div class="service-box"><h3>Internship Support</h3><p>Career guidance & internship opportunities.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <h2>Start Your Journey Today</h2>
+    <p>Join us and become a part of the future of IT innovations.</p>
+    <a href="#contact" class="btn">Get Started</a>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container contact-container">
+      <!-- Contact Form -->
+      <form id="contactForm">
+        <h2>Contact Us</h2>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <!-- Decorative Template Side -->
+      <div class="contact-template">
+        <h3>Let's Build Something Amazing 🚀</h3>
+        <p>We specialize in building modern applications, smart solutions, and future-ready software.  
+           Connect with us today and be a part of our innovation journey.</p>
+        <div class="template-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 TechVerse | All Rights Reserved</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Scroll Animation
+    const sections = document.querySelectorAll(".feature-box, .stats, .services, .cta, .contact");
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect().top;
+        if(rect < triggerBottom) {
+          sec.classList.add("show");
+        }
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // Stats Counter
+    let counted = false;
+    const counters = document.querySelectorAll(".stats h2");
+    const statsSection = document.querySelector(".stats");
+
+    function startCount(el, target) {
+      let count = 0;
+      const speed = target / 100; 
+      const update = () => {
+        count += speed;
+        if(count < target) {
+          el.innerText = Math.floor(count);
+          requestAnimationFrame(update);
+        } else {
+          el.innerText = target + "+";
+        }
+      };
+      update();
+    }
+
+    window.addEventListener("scroll", () => {
+      const rect = statsSection.getBoundingClientRect().top;
+      if(rect < window.innerHeight * 0.8 && !counted) {
+        counters.forEach(counter => {
+          const target = +counter.getAttribute("data-count");
+          startCount(counter, target);
+        });
+        counted = true;
+      }
+    });
+
+    // Contact Form
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      alert("✅ Thank you! Your message has been sent.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

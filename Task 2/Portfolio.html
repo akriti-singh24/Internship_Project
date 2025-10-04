@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyPortfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>MyPortfolio</h1>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="theme-toggle">🌙</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>Hello, I'm <span style="color:#ff9800;">Akriti Singh</span></h1>
+      <p>Web Developer | Designer | Creator</p>
+      <button class="btn"><a href="#projects">View Work</a></button>
+      <button class="btn"><a href="Akriti Singh.pdf" target="_blank">Download CV</a></button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about">
+      <img src="WhatsApp Image 2025-09-27 at 10.17.40_4014d575.jpg" alt="Profile">
+      <div class="about-text">
+        <p>I’m a passionate web developer with a love for building modern, interactive, and user-friendly applications. With expertise in frontend and backend technologies, I strive to bring creative ideas to life through code and design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">C++</div>
+      <div class="skill">MySQL</div>
+      <div class="skill">Java</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project">
+        <img src="Screenshot 2025-09-27 102935.png" alt="Project 1">
+        <div class="overlay"><h3>Portfolio Website</h3><a href="#">View</a></div>
+      </div>
+      <div class="project">
+        <img src="Screenshot 2025-09-10 222258.png" alt="Project 2">
+        <div class="overlay"><h3>TechVerse</h3></div>
+      </div>
+      <div class="project">
+        <img src="Screenshot 2025-09-10 222319.png" alt="Project 3">
+        <div class="overlay"><h3>Temperature_Convertor</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Akriti Singh. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    const toggle=document.querySelector('.theme-toggle');
+    toggle.addEventListener('click',()=>{
+      document.body.classList.toggle('dark');
+      toggle.textContent=document.body.classList.contains('dark')?'☀️':'🌙';
+    });
+
+    // Navbar background on scroll
+    const navbar=document.querySelector('nav');
+    window.addEventListener('scroll',()=>{
+      navbar.classList.toggle('scrolled',window.scrollY>40);
+    });
+  </script>
+</body>
+</html>
